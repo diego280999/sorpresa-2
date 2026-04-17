@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Robles & Vanesa — La Película</title>
+
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: "Poppins", sans-serif; }
+  body { background: #000; color: #fff; overflow: hidden; }
+
+  .bg {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle at 30% 20%, #ff4f7b33, transparent 60%),
+                radial-gradient(circle at 70% 80%, #4f7bff33, transparent 60%),
+                #05060a;
+    animation: hue 12s infinite alternate ease-in-out;
+    z-index: -3;
+  }
+  @keyframes hue {
+    0% { filter: hue-rotate(0deg); }
+    100% { filter: hue-rotate(40deg); }
+  }
+
+  .vignette {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(circle, transparent 60%, rgba(0,0,0,0.7));
+    z-index: -1;
+  }
+
+  .particle {
+    position: fixed;
+    width: 6px;
+    height: 6px;
+    background: #ff4f7b;
+    border-radius: 50%;
+    opacity: 0.7;
+    animation: floatUp 6s infinite ease-in-out;
+  }
+  @keyframes floatUp {
+    0% { transform: translateY(0) scale(1); opacity: .7; }
+    100% { transform: translateY(-120vh) scale(0.4); opacity: 0; }
+  }
+
+  .screen {
+    display: none;
+    height: 100vh;
+    padding: 24px;
+    text-align: center;
+  }
+  .active {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    animation: fade .8s ease;
+  }
+  @keyframes fade {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .title {
+    font-size: 3rem;
+    margin-bottom: 10px;
+    letter-spacing: 3px;
+    animation: glow 3s infinite alternate ease-in-out;
+  }
+  @keyframes glow {
+    0% { text-shadow: 0 0 10px #ff4f7b55; }
+    100% { text-shadow: 0 0 30px #ff4f7b; }
+  }
+
+  .typing {
+    min-height: 24px;
+    opacity: .85;
+    margin-bottom: 22px;
+    font-size: 1.1rem;
+  }
+
+  .card {
+    background: rgba(255,255,255,0.05);
+    padding: 28px;
+    border-radius: 22px;
+    margin-bottom: 20px;
+    border: 1px solid rgba(255,255,255,0.08);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 0 40px #0009;
+    animation: scene .9s ease;
+  }
+  @keyframes scene {
+    from { opacity: 0; transform: translateY(40px) scale(.95); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .btn {
+    background: #ff4f7b;
+    border: none;
+    padding: 14px 28px;
+    border-radius: 999px;
+    color: #fff;
+    cursor: pointer;
+    font-size: 1.1rem;
+    margin-top: 18px;
+    box-shadow: 0 10px 24px rgba(255,79,123,.45);
+    transition: .2s;
+  }
+  .btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 14px 30px rgba(255,79,123,.6);
+  }
+
+  .yes { background: #2ecc71; }
+  .no { background: #555; }
+
+  .answer {
+    margin-top: 20px;
+    font-size: 1.3rem;
+    min-height: 24px;
+  }
+
+  .credits {
+    font-size: 1.2rem;
+    opacity: 0;
+    animation: roll 12s linear forwards;
+  }
+  @keyframes roll {
+    0% { opacity: 0; transform: translateY(100vh); }
+    10% { opacity: 1; }
+    100% { opacity: 1; transform: translateY(-120vh); }
+  }
+</style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+<div class="vignette"></div>
+
+<script>
+  for (let i = 0; i < 60; i++) {
+    const p = document.createElement("div");
+    p.className = "particle";
+    p.style.left = Math.random() * 100 + "vw";
+    p.style.top = Math.random() * 100 + "vh";
+    p.style.animationDuration = 4 + Math.random() * 4 + "s";
+    document.body.appendChild(p);
+  }
+</script>
+
+<audio id="music" src="musica.mp3" autoplay loop></audio>
+
+<section id="intro" class="screen active">
+  <h1 class="title">Robles & Vanesa</h1>
+  <p id="typing" class="typing"></p>
+  <button class="btn" onclick="go('cap1')">Iniciar película</button>
+</section>
+
+<section id="cap1" class="screen">
+  <div class="card">
+    <h2>Escena 1 — El Inicio</h2>
+    <p>
+      Toda historia tiene un comienzo.<br>
+      La nuestra empezó con una sensación…<br>
+      La sensación de que tú ibas a cambiarlo todo.
+    </p>
+  </div>
+  <button class="btn" onclick="go('cap2')">Siguiente escena</button>
+</section>
+
+<section id="cap2" class="screen">
+  <div class="card">
+    <h2>Escena 2 — Nosotros</h2>
+    <p>
+      Lo nuestro no es casualidad.<br>
+      Es destino.<br>
+      Es química.<br>
+      Es esa risa que solo tú me sacas.
+    </p>
+  </div>
+  <button class="btn" onclick="go('cap3')">Continuar</button>
+</section>
+
+<section id="cap3" class="screen">
+  <div class="card">
+    <h2>Escena 3 — Mi Lugar</h2>
+    <p>
+      Mi lugar favorito no es un sitio.<br>
+      Es un abrazo.<br>
+      Es tu voz.<br>
+      Es tú conmigo.
+    </p>
+  </div>
+  <button class="btn" onclick="go('cap4')">Continuar</button>
+</section>
+
+<section id="cap4" class="screen">
+  <div class="card">
+    <h2>Escena 4 — El Futuro</h2>
+    <p>
+      Cuando pienso en lo que viene, te veo ahí.<br>
+      En mis planes.<br>
+      En mis sueños.<br>
+      En mi vida entera.
+    </p>
+  </div>
+  <button class="btn" onclick="go('propuesta')">Escena final</button>
+</section>
+
+<section id="propuesta" class="screen">
+  <h2 class="title">Vanesa</h2>
+  <p style="opacity:.9;">Esta no es una historia cualquiera.</p>
+  <p style="opacity:.9;">Es la nuestra.</p>
+  <p style="font-size:1.5rem; margin:20px 0; font-weight:600;">
+    Y quiero que tenga un final perfecto.<br>
+    ¿Te quieres casar conmigo?
+  </p>
+
+  <div class="proposal-buttons">
+    <button class="btn yes" onclick="answer('yes')">Sí, quiero 💍</button>
+    <button class="btn no" onclick="answer('no')">Aún no</button>
+  </div>
+
+  <p id="respuesta" class="answer"></p>
+</section>
+
+<section id="credits" class="screen">
+  <div class="credits">
+    <p>Una producción de</p>
+    <p style="font-size:2rem; margin:20px 0;">Robles</p>
+    <p>Protagonizada por</p>
+    <p style="font-size:2rem; margin:20px 0;">Vanesa</p>
+    <p>Basada en una historia real</p>
+    <p>La historia de ustedes dos</p>
+    <p style="margin-top:40px;">Fin</p>
+  </div>
+</section>
+
+<!-- FINAL SECRETO -->
+<section id="final-secreto" class="screen">
+  <div style="animation: fade 2s ease;">
+    <h1 class="title" style="font-size:2.4rem;">Nuestro Futuro</h1>
+    <p style="opacity:.9; margin-top:20px; font-size:1.2rem;">
+      Ella dijo que sí.
+    </p>
+    <p style="opacity:.9; margin-top:10px; font-size:1rem;">
+      Y desde este momento, comienza la mejor parte de nuestra historia.
+    </p>
+
+    <div style="margin-top:40px; font-size:1.1rem; opacity:.8;">
+      <p>Pronto vendrán:</p>
+      <p>• Nuestro hogar</p>
+      <p>• Nuestros viajes</p>
+      <p>• Nuestros sueños</p>
+      <p>• Nuestra vida juntos</p>
+    </div>
+
+    <p style="margin-top:50px; opacity:.7; font-size:.9rem;">
+      Este es solo el comienzo.
+    </p>
+  </div>
+</section>
+
+<script>
+  function go(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+  }
+
+  const text = "Una historia contada como película. Una historia que solo existe porque tú estás en ella.";
+  let i = 0;
+  function typing() {
+    if (i < text.length) {
+      document.getElementById("typing").textContent += text.charAt(i);
+      i++;
+      setTimeout(typing, 45);
+    }
+  }
+  typing();
+
+  function answer(type) {
+    const r = document.getElementById("respuesta");
+
+    if (type === "yes") {
+      r.textContent = "Acabas de hacerme la persona más feliz del mundo. Te amo.";
+
+      setTimeout(() => {
+        go('final-secreto');
+      }, 3000);
+
+    } else {
+      r.textContent = "No importa cuánto tarde, mi corazón siempre va a elegirte a ti.";
+    }
+  }
+</script>
+
+</body>
+</html>
